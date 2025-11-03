@@ -13,4 +13,5 @@ public class Constants {
     public static final long PRIZE_THIRD  = 1_500_000L;
     public static final long PRIZE_FOURTH = 50_000L;
     public static final long PRIZE_FIFTH  = 5_000L;
+    public static final long PRIZE_NONE   = 0L;
 }
