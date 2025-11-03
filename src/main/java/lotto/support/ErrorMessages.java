@@ -9,7 +9,7 @@ public enum ErrorMessages {
     DUPLICATE_BONUS("보너스 번호는 당첨 번호와 중복될 수 없습니다."),
     INVALID_INPUT("입력 형식이 올바르지 않습니다.");
 
-    private static final String PREFIX = "[ERROR] ";
+    public static final String PREFIX = "[ERROR] ";
     private final String message;
 
     ErrorMessages(String message) {
