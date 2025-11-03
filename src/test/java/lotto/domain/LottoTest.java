@@ -8,6 +8,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 
+// Lotto 및 LottoValidator 단위 테스트
 class LottoTest {
     @DisplayName("번호가_6개가_아니면_예외")
     @Test
