@@ -3,6 +3,7 @@ package lotto.view;
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
 import lotto.domain.WinningStatistics;
+import lotto.support.ErrorMessages;
 import lotto.support.Messages;
 
 import java.util.List;
@@ -28,5 +29,17 @@ public final class OutputView {
         System.out.printf((Messages.RESULT_6_MATCH) + "%n",       stats.getCount(Rank.FIRST));
 
         System.out.printf((Messages.MESSAGE_ROI) + "%n", stats.formatRoiPercent());
+    }
+
+    public void printError(String message) {
+        if (message == null || message.isBlank()) {
+            System.out.println(ErrorMessages.PREFIX + ErrorMessages.INVALID_INPUT.message());
+            return;
+        }
+        if (message.startsWith(ErrorMessages.PREFIX)) {
+            System.out.println(message);
+            return;
+        }
+        System.out.println(ErrorMessages.PREFIX + message);
     }
 }
