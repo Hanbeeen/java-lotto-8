@@ -1,4 +1,4 @@
-package lotto;
+package lotto.domain;
 
 import lotto.support.ErrorMessages;
 import org.junit.jupiter.api.DisplayName;
