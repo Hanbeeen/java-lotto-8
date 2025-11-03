@@ -7,10 +7,13 @@ import lotto.domain.WinningStatistics;
 import lotto.random.LottoNumberGenerator;
 import lotto.service.LottoGenerator;
 import lotto.service.ResultCalculator;
+import lotto.support.ErrorMessages;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 import java.util.List;
+
+import static lotto.support.Constants.PRICE_PER_TICKET;
 
 public final class LottoController {
 
@@ -56,15 +59,15 @@ public final class LottoController {
 
     private void validatePurchaseUnit(long money) {
         if (money <= 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1원 이상이어야 합니다.");
+            throw new IllegalArgumentException(ErrorMessages.INVALID_MONEY_RANGE.message());
         }
-        if (money % 1_000 != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 1,000원 단위여야 합니다.");
+        if (money % PRICE_PER_TICKET != 0) {
+            throw new IllegalArgumentException(ErrorMessages.INVALID_MONEY_UNIT.message());
         }
     }
 
     private List<Lotto> purchase(long money) {
-        int count = (int) (money / 1_000);
+        int count = (int) (money / PRICE_PER_TICKET);
         return generator.generateLottoes(count);
     }
 
